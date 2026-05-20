@@ -1,0 +1,145 @@
+Scorecard SCHEMA:
+
+TABLE : vm_cedemo_CompanyScorecard  
+Description: Stores employee-level company scorecard details including organizational hierarchy, role information, qualification status, validation details, and scorecard inclusion information.  
+Columns:
+- OrgCode (varchar): Code representing the organization the employee belongs to.
+- AreaDescription (varchar): Description of the operational area within the organization.
+- DeptCode (varchar): Department code (numeric value stored as text) used to identify the department.
+- DepartmentName (varchar): Name of the department where the employee works.
+- SectionCode (varchar): Numeric code representing a section within the department.
+- SectionName (varchar): Name of the section within the department.
+- SectionManager (varchar): Name of the manager responsible for the section.
+- EmployeeName (varchar): Full name of the employee.
+- EmployeeNumber (varchar): Unique employee identification number.
+- ITSID (varchar): Employee’s IT system ID used for login and tracking.
+- ITSRoleName (varchar): Full role name assigned to the employee, stored as a hyphen-separated value describing area and role details.
+- RoleType (varchar): Type of role classification. Allowed values: M (Management), W (Weekly).
+- Included (varchar): Indicates whether the employee is included in the company scorecard. Allowed values: YES, NO. For scorecard-related queries, Included = 'YES' should be considered by default. Only when explicitly asking about excluded employees should Included = 'NO' be applied.
+- Locked (varchar): Indicates whether the employee’s scorecard record is locked from editing. Allowed values: YES, NO.
+- OQQualified (varchar): Indicates whether the employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks that the employee has not completed. Multiple tasks are stored as semicolon-separated values.
+- ValidationDate (varchar2): Date and time when the employee’s scorecard record was last validated.
+- OrgName (varchar): Name of the organization the employee belongs to.
+- RoleCategory (varchar): Category used to group similar roles for reporting and scorecard purposes.
+
+TABLE : vm_cedemo_GasOperationsContractorScorecard  
+Description: Stores contractor employee-level details for the Gas Operations scorecard, including contractor information, role details, qualification status, training status, validation details, and scorecard inclusion information. This view is used to track contractor compliance for gas operations.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor. Stored in alphanumeric format (e.g., CMV017).
+- ContractorName (varchar): Legal name of the contractor company.
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting and presentation purposes.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID used for login and tracking.
+- ITSRoleName (varchar): Full role name assigned to the contractor employee.
+- Included (varchar): Indicates whether the contractor employee is included in the Gas Operations scorecard. Allowed values: YES, NO. For scorecard-related queries, Included = 'YES' should be considered by default. Only when explicitly asking about excluded employees should Included = 'NO' be applied.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks that the contractor employee has not completed. Multiple tasks are stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether the contractor employee has completed required training. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings that the contractor employee has not completed. Multiple trainings are stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the contractor employee’s scorecard record was last validated.
+
+TABLE : vm_cedemo_CWINDEContractorScorecard  
+Description: Stores contractor employee-level details for the CWI/NDE scorecard, including contractor information, role details, qualification status, training status, validation details, and scorecard inclusion information. This view is used to track contractor compliance for CWI and NDE operations.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor.
+- ContractorName (varchar): Legal name of the contractor company (e.g., Shaw Pipeline Services, Inc).
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting and presentation purposes.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID used for login and tracking.
+- ITSRoleName (varchar): Full role name assigned to the contractor employee.
+- Included (varchar): Indicates whether the contractor employee is included in the CWI/NDE scorecard. Allowed values: YES, NO. For scorecard-related queries, Included = 'YES' should be considered by default. Only when explicitly asking about excluded employees should Included = 'NO' be applied.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks that the contractor employee has not completed. Multiple tasks are stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether the contractor employee has completed required training. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings that the contractor employee has not completed. Multiple trainings are stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the contractor employee’s scorecard record was last validated.
+
+
+TABLE : vm_cedemo_CMContractorScorecard  
+Description: Stores contractor employee details for the Facility Protection Group (FPG) scorecard, including qualification, training, validation, and inclusion status.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor.
+- ContractorName (varchar): Legal name of the contractor company.
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID.
+- ITSRoleName (varchar): Role assigned to the contractor employee.
+- Included (varchar): Indicates whether the contractor employee is included in the FPG scorecard. Allowed values: YES, NO. For scorecard-related queries, Included = 'YES' should be considered by default. Only when explicitly asking about excluded employees should Included = 'NO' be applied.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks not completed. Stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether required training is completed. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings not completed. Stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the record was last validated.
+
+TABLE : vm_cedemo_SpecialtyContractorsScorecard  
+Description: Stores contractor employee details for the Specialty Contractors scorecard, including qualification, training, validation, and inclusion status.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor.
+- ContractorName (varchar): Legal name of the contractor company.
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID.
+- ITSRoleName (varchar): Role assigned to the contractor employee.
+- Included (varchar): Indicates whether the contractor employee is included in the Specialty Contractors scorecard. Allowed values: YES, NO. For scorecard-related queries, Included = 'YES' should be considered by default. Only when explicitly asking about excluded employees should Included = 'NO' should be applied.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks not completed. Stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether required training is completed. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings not completed. Stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the record was last validated.
+
+TABLE : vm_cedemo_MasterContractorScorecard  
+Description: Stores consolidated contractor employee details from multiple contractor scorecards. This view includes ONLY employees marked as Included = 'YES' from Gas Operations, CM, CWI/NDE, Facility Protection Group (FPG), and Specialty Contractors scorecards.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor.
+- ContractorName (varchar): Legal name of the contractor company.
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID.
+- ITSRoleName (varchar): Role assigned to the contractor employee.
+- Included (varchar): Indicates inclusion status. Only employees with Included = 'YES' are considered in this view.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks not completed. Stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether required training is completed. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings not completed. Stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the record was last validated.
+
+
+TABLE : vm_cedemo_FacilityProtectionGroupContractorScorecard  
+Description: Stores consolidated contractor employee details from multiple contractor scorecards. This view includes ONLY employees marked as Included = 'YES' from Gas Operations, CM, CWI/NDE, Facility Protection Group (FPG), and Specialty Contractors scorecards.
+Columns:
+- VenderCode (varchar): Unique code identifying the contractor/vendor.
+- ContractorName (varchar): Legal name of the contractor company.
+- ContractorDisplayName (varchar): Display name of the contractor used for reporting.
+- EmployeeName (varchar): Full name of the contractor employee.
+- ITSID (varchar): Contractor employee’s IT system ID.
+- ITSRoleName (varchar): Role assigned to the contractor employee.
+- Included (varchar): Indicates inclusion status. Only employees with Included = 'YES' are considered in this view.
+- OQQualified (varchar): Indicates whether the contractor employee is operationally qualified. Allowed values: YES, NO.
+- MissingCoveredTasks (varchar): Lists required covered tasks not completed. Stored as semicolon-separated values.
+- TrainingQualified (varchar): Indicates whether required training is completed. Allowed values: YES, NO, PENDING.
+- MissingTrainings (varchar): Lists required trainings not completed. Stored as semicolon-separated values.
+- ValidationDate (datetime2): Date and time when the record was last validated.
+
+
+TABLE : CEDEMO_CompanyITSRoleMasterAlias
+Description: Maps short alias names (e.g., "Corrosion Electric Tech") to the full standardized Company ITS Role names (e.g., "Corrosion Control - Electric Technician - Hyb"). Use this table to resolve a user-entered role alias or abbreviation to the exact CompanyITSRoleName used in vm_cedemo_CompanyScorecard.
+Columns:
+- AliasCompanyITSRoleName (varchar): The short alias, abbreviation, or legacy name for the company role.
+- CompanyITSRoleName (varchar): The full, standardized master name of the company role.
+- IsActive (bit): Always filter IsActive = 1
+
+TABLE : CEDEMO_ContractorITSRoleMasterAlias
+Description: Maps short alias names (e.g., "Backhoe Operator") to the full standardized Contractor ITS Role names (e.g., "Con Edison Contractor - Backhoe Operator - Hyb"). Use this table to resolve a user-entered role alias or abbreviation to the exact ContractorITSRoleName used in contractor scorecard views.
+Columns:
+- AliasContractorITSRoleName (varchar): The short alias, abbreviation, or legacy name for the contractor role.
+- ContractorITSRoleName (varchar): The full, standardized master name of the contractor role.
+- IsActive (bit): Always filter IsActive = 1
+
+TABLE : vm_cedemo_oqrequirements
+Description: Use this to get the requirements (TaskCodes and TaskDescriptions) for any roles, field activity, work activity function etc.
+Columns:
+- TypeName (varchar): The type category to get requirements (e.g., Contractor ITS Role, Company ITS Role, Field Activity, Work Activity Function).
+- DescriptionName (varchar): Description name for the TypeName.
+- WorkActivityFunctionIDs (varchar): Work Activity Function IDs associated with this requirement. Use this to get the qualifications. Can have comma-separated values.
+- TaskCodesAndDescriptions (varchar): TaskCodes and descriptions in the format TaskCode:TaskDescription; e.g., "Con Ed CE23/24-Hyb : CE23/24-Con Edison Inspecting the Condition of Exposed Pipe - Hyb;Con Ed CE300 : CE300-Con Edison Gas API Welder (Qualification);Con Ed CE301 : CE301-Con Edison Gas API Welder (Requalification);"

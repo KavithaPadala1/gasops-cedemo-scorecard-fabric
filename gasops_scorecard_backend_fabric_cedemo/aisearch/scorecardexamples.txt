@@ -1,0 +1,95 @@
+user: How many sections are there in the company scorecard
+SQL: SELECT DISTINCT SectionName FROM vm_cedemo_CompanyScorecard WHERE Included = 'YES';
+SELECT COUNT(DISTINCT SectionName) AS total_count FROM vm_cedemo_CompanyScorecard WHERE Included = 'YES';
+
+user:show me flagged employees in department Public Improvement in company .
+SQL:SELECT EmployeeName, ITSID, OQQualified, MissingCoveredTasks, ValidationDate
+FROM vm_cedemo_CompanyScorecard
+WHERE Included = 'YES' AND OQQualified = 'NO' AND UPPER(DepartmentName) LIKE UPPER('%Public Improvement%');       
+SELECT COUNT(distinct EmployeeName) AS total_count
+FROM vm_cedemo_CompanyScorecard
+WHERE Included = 'YES' AND OQQualified = 'NO' AND UPPER(DepartmentName) LIKE UPPER('%Public Improvement%');  
+
+user : show me employees who have missing trainings in specialty contractor?
+SQL:
+SELECT EmployeeName, ITSID, TrainingQualified, MissingTrainings 
+FROM vm_cedemo_SpecialtyContractorsScorecard 
+WHERE Included = 'YES' AND TrainingQualified = 'NO';
+SELECT COUNT(distinct ITSID) AS total_count 
+FROM vm_cedemo_SpecialtyContractorsScorecard 
+WHERE Included = 'YES' AND TrainingQualified = 'NO'
+
+user: Are all Facility Protection contractors compliant?
+SQL: SELECT ContractorName,
+     COUNT(distinct ITSID) AS TotalEmployees,
+     SUM(CASE WHEN OQQualified = 'YES' THEN 1 ELSE 0 END) AS OQQualifiedCount,
+     SUM(CASE WHEN OQQualified = 'NO' THEN 1 ELSE 0 END) AS NotOQQualifiedCount,
+     SUM(CASE WHEN TrainingQualified = 'YES' THEN 1 ELSE 0 END) AS TrainingQualifiedCount
+FROM vm_cedemo_FacilityProtectionGroupContractorScorecard
+WHERE Included = 'YES'
+GROUP BY ContractorName
+ORDER BY NotOQQualifiedCount DESC;
+SELECT COUNT(DISTINCT ContractorName) AS total_count
+FROM vm_cedemo_FacilityProtectionGroupContractorScorecard
+WHERE Included = 'YES';
+
+user: Who in Facility Protection has missing tasks?
+SQL: SELECT EmployeeName, ITSID, ContractorName, OQQualified, MissingCoveredTasks
+FROM vm_cedemo_FacilityProtectionGroupContractorScorecard
+WHERE Included = 'YES'
+AND MissingCoveredTasks IS NOT NULL
+AND LTRIM(RTRIM(MissingCoveredTasks)) != '';
+SELECT COUNT(distinct ITSID) AS total_employeecount
+FROM vm_cedemo_FacilityProtectionGroupContractorScorecard
+WHERE Included = 'YES'
+AND MissingCoveredTasks IS NOT NULL
+AND LTRIM(RTRIM(MissingCoveredTasks)) != '';
+
+user: Show me the qualification percentage for Org 'Area Gas Operations'
+SQL: 
+WITH emp_status AS (
+    SELECT 
+        EmployeeNumber,
+        MAX(CASE WHEN OQQualified = 'YES' THEN 1 ELSE 0 END) AS is_qualified
+    FROM vm_cedemo_CompanyScorecard
+    WHERE Included = 'YES'
+      AND UPPER(OrgName) LIKE UPPER('%Area Gas Operations%')
+    GROUP BY EmployeeNumber
+)
+SELECT 
+    COUNT(*) AS total_employees,
+    SUM(is_qualified) AS qualified_count,
+    COUNT(*) - SUM(is_qualified) AS not_qualified_count,
+    ROUND(100.0 * SUM(is_qualified) / COUNT(*), 2) AS qualification_pct
+FROM emp_status;
+
+user: Why is EmployeeNumber 32909 not qualified in company scorecard?
+SQL: SELECT EmployeeName, ITSID, OQQualified, MissingCoveredTasks, ValidationDate FROM vm_cedemo_CompanyScorecard WHERE Included = 'YES' AND EmployeeNumber = '32909' AND OQQualified = 'NO';
+SELECT COUNT(EmployeeName) AS total_count FROM vm_cedemo_CompanyScorecard WHERE Included = 'YES' AND EmployeeNumber = '32909' AND OQQualified = 'NO';
+
+user: I know that ITSID 391987 is flagged for company scorecard, so can you tell me for how many tasks he is flagged?
+SQL: SELECT EmployeeName, ITSID, OQQualified, MissingCoveredTasks, ValidationDate,
+       CASE WHEN MissingCoveredTasks IS NULL OR LTRIM(RTRIM(MissingCoveredTasks)) = '' THEN 0
+            ELSE LEN(MissingCoveredTasks) - LEN(REPLACE(MissingCoveredTasks, ';', '')) + 1
+       END AS PendingTasksCount
+FROM vm_cedemo_CompanyScorecard
+WHERE Included = 'YES' AND ITSID = '391987' AND OQQualified = 'NO';
+
+user: How many people are listed under each contractor in the CWINDE scorecard?
+SQL:SELECT ContractorName, COUNT(distinct ITSID) AS employee_count FROM vm_cedemo_CWINDEContractorScorecard WHERE Included = 'YES' GROUP BY ContractorName order by employee_count DESC; 
+SELECT COUNT(DISTINCT ContractorName) AS total_count FROM vm_cedemo_CWINDEContractorScorecard WHERE Included = 'YES';
+
+User : show me the breakdown of qualified employees by role category in company?
+SQL:
+SELECT RoleCategory, COUNT(distinct EmployeeNumber) AS qualified_employees_count FROM vm_cedemo_CompanyScorecard WHERE Included = 'YES' AND OQQualified = 'YES' GROUP BY RoleCategory ORDER BY qualified_employees_count DESC;
+
+User: Show me the flagged employees which belong to Add on in company?
+SQL:
+SELECT EmployeeName, ITSID, OQQualified, MissingCoveredTasks, ValidationDate
+FROM vm_cedemo_CompanyScorecard
+WHERE Included = 'YES' AND OQQualified = 'NO' AND UPPER(RoleCategory) LIKE UPPER('%Add-on%');
+SELECT COUNT(distinct EmployeeNumber) AS total_count
+FROM vm_cedemo_CompanyScorecard
+WHERE Included = 'YES' AND OQQualified = 'NO' AND UPPER(RoleCategory) LIKE UPPER('%Add-on%');
+
+
